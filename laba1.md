@@ -1,13 +1,99 @@
  # Лабораторная работа Docker Nginx
- - [docker ps -a](/screenshot/Снимок%20экрана%201.png)
- - [docker run -d --name my-nginx -p 81:80 nginx](/screenshot/Снимок%20экрана%202.png)
- - [docker images](/screenshot/Снимок%20экрана%203.png)
- - [docker inspect nginx](/screenshot/Снимок%20экрана%204.png)
- - [docker ps -a](/screenshot/Снимок%20экрана%206.png)
- - [docker inspect my-nginx](/screenshot/Снимок%20экрана%207.png)
- - [docker logs -f my-nginx](/screenshot/Снимок%20экрана%208.png)
- - [htop](/screenshot/Снимок%20экрана%209.png)
- - [cmatrix](/screenshot/Снимок%20экрана%2010.png)
- - [cacafire](/screenshot/Снимок%20экрана%2011.png)
- - [hollywood](/screenshot/Снимок%20экрана%2012.png)
- - [micro /usr/share/nginx/html/index.html](/screenshot/Снимок%20экрана%2013.png)
+## Этапы
+
+### 1. Подготовка Docker
+
+- Убедиться, что нет лишних контейнеров:
+```shell
+docker ps -a
+```
+![Тут нужен скриншот вывода](/screenshot/1.png)
+
+
+### 2. Получение готового образа Nginx
+
+Получить, создать и запустить Nginx
+```shell
+docker run -d --name my-nginx -p 81:80 nginx
+```
+![Тут нужен скриншот вывода](/screenshot/2.png)
+
+Загруженный на компьютер образ
+```shell
+docker images
+```
+![Тут нужен скриншот вывода](/screenshot/3.png)
+
+Получить информацию по загруженному образу:
+```shell
+docker inspect nginx
+```
+![Тут нужен скриншот выводa](/screenshot/4.png)
+
+### 4. Проверить работу контейнера
+
+Проверить наличие загруженного файла образа
+```shell
+docker ps a
+```
+![Скрин образа](/screenshot/6.png)
+
+### 5. Управление контейнером
+
+#### Мониторинг контейнеров
+
+Показать подробности о контейнере
+```shell
+docker inspect my-nginx
+```
+![Тут нужен скриншот вывода](/screenshot/7.png)
+
+Получить лог контейнера
+```shell
+docker logs -f my-nginx
+```
+![Тут нужен скриншот вывода](/screenshot/8.png)
+#### Управление контейнером
+Установить и запустить **Fastfetch**
+```shell
+fastfetch
+```
+![Вывод команды fastfetch](/screenshot/14.png)
+
+Установить ещё несколько приложений внутри Docker-контейнера:
+
+apt update && apt install -y fastfetch htop inxi cmatrix hollywood caca-utils mc micro
+
+```shell
+htop
+```
+![Скрин вывода htop](/screenshot/9.png)
+```shell
+cmatrix
+```
+![Скрин вывода cmatrix](/screenshot/10.png)
+```shell
+cacafire
+```
+![Скрин вывода cacafire](/screenshot/11.png)
+
+```shell
+hollywood
+```
+![Скрин вывода hollywood](/screenshot/12.png)
+
+Редактирование содержимого файла `index.html`
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Приветственная страница index.html</title>
+</head>
+<body>
+    <h1>Привет из контейнера index.html!</h1>
+    <p>Здесь может быть любой русский текст.</p>
+</body>
+</html>
+```
+![Скрин изменённой страницы в браузере](/screenshot/13.png)
