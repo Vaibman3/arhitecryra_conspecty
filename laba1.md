@@ -1,0 +1,13 @@
+ # Лабораторная работа Docker Nginx
+ - [docker ps -a](/screenshot/Снимок%20экрана%201.png)
+ - [docker run -d --name my-nginx -p 81:80 nginx](/screenshot/Снимок%20экрана%202.png)
+ - [docker images](/screenshot/Снимок%20экрана%203.png)
+ - [docker inspect nginx](/screenshot/Снимок%20экрана%204.png)
+ - [docker ps -a](/screenshot/Снимок%20экрана%206.png)
+ - [docker inspect my-nginx](/screenshot/Снимок%20экрана%207.png)
+ - [docker logs -f my-nginx](/screenshot/Снимок%20экрана%208.png)
+ - [htop](/screenshot/Снимок%20экрана%209.png)
+ - [cmatrix](/screenshot/Снимок%20экрана%2010.png)
+ - [cacafire](/screenshot/Снимок%20экрана%2011.png)
+ - [hollywood](/screenshot/Снимок%20экрана%2012.png)
+ - [micro /usr/share/nginx/html/index.html](/screenshot/Снимок%20экрана%2013.png)
