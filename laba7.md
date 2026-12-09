@@ -32,11 +32,16 @@ docker builder prune -a
 ```shell
 cd ~ && mkdir my-site && cd my-site && touch index.html
 ```
+
+![Создание папки](/screenshot/1(6).png)
+
 Выполните эту команду для вставки в index.html короткого кода:
 ```shell
 echo '<h1>Hello Docker!</h1>' > index.html
 ```
 Чтобы в веб-странице поддерживался русский язык, вставьте тэг `<meta charset="UTF-8">` выше основного кода
+
+![Команда](/screenshot/2(6).png)
 
 ### 3.  Запустите **Apache** с монтированием папки
 
@@ -49,6 +54,17 @@ docker run -d \
   -v $(pwd):/usr/local/apache2/htdocs \
   httpd:alpine
 ```
+
+![Образ](/screenshot/3(6).png)
+
 [Откройте: http://localhost:8081](http://localhost:8081)
 
+![Сайт](/screenshot/4(6).png)
+
 Для изменения содержимого `index.html` выполните его редактирование в **VS Code** из папки `my-site` на вашем компьютере (не внутри контейнера!). С помощью нейросети создайте красивую страницу статического сайта.
+
+![1](/screenshot/5(6).png)
+
+[Откройте: http://localhost:8081](http://localhost:8081)
+
+![2](/screenshot/6(6).png)
