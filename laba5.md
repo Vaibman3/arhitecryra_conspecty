@@ -25,7 +25,6 @@ docker image prune -a
 ```shell
 docker builder prune -a
 ```
-
 ***
 
 ### 2. Установка и запуск
@@ -37,6 +36,9 @@ docker run -d \
   -p 8084:8080 \
   adminer:latest
 ```
+
+![1](/screenshot/0.png)
+
 [Откройте в браузере: http://localhost:8084](http://localhost:8084)
 
 ![Скриншот с сайта](/screenshot/1(4).png)
