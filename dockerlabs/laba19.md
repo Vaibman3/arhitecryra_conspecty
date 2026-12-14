@@ -1,4 +1,4 @@
-## База данных Redis
+## Тест скорости интернета
 
 ### 1. Подготовка
 
@@ -18,7 +18,6 @@ docker container prune
 ```shell
 docker volume prune -a
 ```
-
 Удаление всех образов
 ```shell
 docker image prune -a
@@ -30,17 +29,14 @@ docker builder prune -a
 
 ***
 
-### 2. Получение образа, создание и запуск контейнера **Redis**
+### 2. Получение образа, создание и запуск контейнера Speedtest
 
 ```shell
-docker run -d --name my-redis -p 6379:6379 redis:alpine
+docker run -d -p 158:80 --name speedtest-server adolfintel/speedtest
 ```
 
-![1](/screenshot/1(9).png)
+![1](/dockerlabs/screenshot/1(18).png)
 
-Подключиться к **Redis CLI**:
-```shell
-docker exec -it my-redis redis-cli
-```
+[Открыть в браузере http://localhost:158/](http://localhost:158/)
 
-![1](/screenshot/2(9).png)
+![1](/dockerlabs/screenshot/2(18).png)

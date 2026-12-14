@@ -10,35 +10,35 @@
 docker stop $(docker ps -q)
 ```
 
-![Остановка всех контейнеров](/screenshot/1(2).png)
+![Остановка всех контейнеров](/dockerlabs/screenshot/1(2).png)
 
 Удалить все остановленные или не запущенные (Exited, Created) учебные контейнеры:
 ```shell
 docker container prune
 ```
 
-![Удалить все контейнеры](/screenshot/2(2).png)
+![Удалить все контейнеры](/dockerlabs/screenshot/2(2).png)
 
 Очистить все ненужные тома:
 ```shell
 docker volume prune -a
 ```
 
-![Очистить все тома](/screenshot/3(2).png)
+![Очистить все тома](/dockerlabs/screenshot/3(2).png)
 
 Удаление всех образов
 ```shell
 docker image prune -a
 ```
 
-![Удаление всех образов](/screenshot/4(2).png)
+![Удаление всех образов](/dockerlabs/screenshot/4(2).png)
 
 Очистить кэш всех сборок:
 ```shell
 docker builder prune -a
 ```
 
-![Очистить кэш](/screenshot/5(2).png)
+![Очистить кэш](/dockerlabs/screenshot/5(2).png)
 
 ***
 
@@ -49,25 +49,25 @@ docker builder prune -a
  ss -tulpn | grep :8088
 ```
 
-![Проверка порта](/screenshot/6(2).png)
+![Проверка порта](/dockerlabs/screenshot/6(2).png)
 
 ### 3. Загрузить образ, создать и запустить контейнер
 ```shell
 docker run -d -p 8088:80 --name welcome-to-docker docker/welcome-to-docker
 ```
 
-![Запуск и создание контейнера](/screenshot/7(2).png)
+![Запуск и создание контейнера](/dockerlabs/screenshot/7(2).png)
 
 [Проверка: открыть http://localhost:8088 в браузере](http://localhost:8088)
 
-![Проверка сайта](/screenshot/8(2).png)
+![Проверка сайта](/dockerlabs/screenshot/8(2).png)
 
 Зайти в контейнер
 ```shell
 docker exec -it welcome-to-docker /bin/sh
 ```
 
-![Вход в контейнер](/screenshot/9(2).png)
+![Вход в контейнер](/dockerlabs/screenshot/9(2).png)
 
 Выполнить разные команды:
 
@@ -76,51 +76,51 @@ docker exec -it welcome-to-docker /bin/sh
 uname -a
 ```
 
-![Ин-фа по ОС](/screenshot/10(2).png)
+![Ин-фа по ОС](/dockerlabs/screenshot/10(2).png)
 
 ```shell
 cat /etc/os-release
 ```
 
-![Команда cat](/screenshot/11(2).png)
+![Команда cat](/dockerlabs/screenshot/11(2).png)
 
 Диспетчер ресурсов
 ```shell
 top
 ```
 
-![Команда top](/screenshot/12(2).png)
+![Команда top](/dockerlabs/screenshot/12(2).png)
 
 ```shell
 tree
 ```
 
-![Команда tree](/screenshot/13(2).png)
+![Команда tree](/dockerlabs/screenshot/13(2).png)
 
 Обновить источники приложений
 ```shell
 apk update && apk upgrade
 ```
 
-![Обновить источник](/screenshot/14(2).png)
+![Обновить источник](/dockerlabs/screenshot/14(2).png)
 
 Установить приложение
 ```shell
 apk add fastfetch
 ```
 
-![Установить приложение](/screenshot/15(2).png)
+![Установить приложение](/dockerlabs/screenshot/15(2).png)
 
 Запустить приложение
 ```shell
 fastfetch
 ```
 
-![Запуск приложения](/screenshot/16(2).png)
+![Запуск приложения](/dockerlabs/screenshot/16(2).png)
 
 Выйти из контейнера
 ```shell
 exit
 ```
 
-![Выход из контейнера](/screenshot/17(2).png)
+![Выход из контейнера]

@@ -1,4 +1,4 @@
-## PostgreSQL
+## MySQL база данных
 
 ### 1. Подготовка
 
@@ -14,7 +14,6 @@ docker stop $(docker ps -q)
 ```shell
 docker container prune
 ```
-
 Очистить все ненужные (учебные) тома:
 ```shell
 docker volume prune -a
@@ -28,43 +27,50 @@ docker image prune -a
 ```shell
 docker builder prune -a
 ```
+
 ***
 
-### 2. Получение образа с PostgreSQL, создание и запус контейнера
+### 2. Получение образа, создание и запуск контейнера
 
-**Git-Bash/Linux/WSL 2.0/Mac**
+1. Запуск **MySQL**
+
+**Git-Bash/Linux/WSL 2.0/Mac**:
 ```shell
 docker run -d \
-  --name my-postgres \
-  -p 5432:5432 \
-  -e POSTGRES_PASSWORD=mysecretpassword \
-  postgres:alpine
+  --name my-mysql \
+  -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=rootpassword \
+  -e MYSQL_DATABASE=mydb \
+  -e MYSQL_USER=user \
+  -e MYSQL_PASSWORD=password \
+  mysql:8
 ```
 
-![1](/screenshot/1(8).png)
+![1](/dockerlabs/screenshot/1(13).png)
 
-Подключиться:
+2. Подключиться
 ```shell
-docker exec -it my-postgres psql -U postgres
+docker exec -it my-mysql mysql -u root -p
 ```
+> Пароль: rootpassword
 
-![2](/screenshot/2(8).png)
+![1](/dockerlabs/screenshot/2(13).png)
 
-- Выполнить несколько демонстрационных команд, например:
+### 3. Выполнить несколько команд в базе дыннх **SQL** для проверки
 
 Получить список баз данных:
 ```sql
-\l
+SHOW DATABASES;
 ```
 
-![3](/screenshot/3(8).png)
+![1](/dockerlabs/screenshot/3(13).png)
 
 Получить версию:
 ```sql
 SELECT version();
 ```
 
-![1](/screenshot/4(8).png)
+![1](/dockerlabs/screenshot/4(13).png)
 
 выйти из БД
 ```sql

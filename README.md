@@ -1,5 +1,8 @@
-- [Репозиторий преподавателя](https://github.com/rurewa/imfua)
+# Репозиторий преводавателя
+ - [Репозиторий преподавателя](https://github.com/rurewa/imfua)
+# Лабораторные работы
 - [Лабораторные работы](/laboratornie.md)
+# Конспекты
 - [Основы редактирования текса](/Redactor.md)
 - [Markdown](/b.md)
 - [Mermaid](/Mermaid.md)

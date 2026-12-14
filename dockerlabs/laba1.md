@@ -7,7 +7,7 @@
 ```shell
 docker ps -a
 ```
-![Тут нужен скриншот вывода](/screenshot/1.png)
+![Тут нужен скриншот вывода](/dockerlabs/screenshot/1.png)
 
 
 ### 2. Получение готового образа Nginx
@@ -16,19 +16,19 @@ docker ps -a
 ```shell
 docker run -d --name my-nginx -p 81:80 nginx
 ```
-![Тут нужен скриншот вывода](/screenshot/2.png)
+![Тут нужен скриншот вывода](/dockerlabs/screenshot/2.png)
 
 Загруженный на компьютер образ
 ```shell
 docker images
 ```
-![Тут нужен скриншот вывода](/screenshot/3.png)
+![Тут нужен скриншот вывода](/dockerlabs/screenshot/3.png)
 
 Получить информацию по загруженному образу:
 ```shell
 docker inspect nginx
 ```
-![Тут нужен скриншот выводa](/screenshot/4.png)
+![Тут нужен скриншот выводa](/dockerlabs/screenshot/4.png)
 
 ### 4. Проверить работу контейнера
 
@@ -36,7 +36,7 @@ docker inspect nginx
 ```shell
 docker ps a
 ```
-![Скрин образа](/screenshot/6.png)
+![Скрин образа](/dockerlabs/screenshot/6.png)
 
 ### 5. Управление контейнером
 
@@ -46,19 +46,19 @@ docker ps a
 ```shell
 docker inspect my-nginx
 ```
-![Тут нужен скриншот вывода](/screenshot/7.png)
+![Тут нужен скриншот вывода](/dockerlabs/screenshot/7.png)
 
 Получить лог контейнера
 ```shell
 docker logs -f my-nginx
 ```
-![Тут нужен скриншот вывода](/screenshot/8.png)
+![Тут нужен скриншот вывода](/dockerlabs/screenshot/8.png)
 #### Управление контейнером
 Установить и запустить **Fastfetch**
 ```shell
 fastfetch
 ```
-![Вывод команды fastfetch](/screenshot/14.png)
+![Вывод команды fastfetch](/dockerlabs/screenshot/14.png)
 
 Установить ещё несколько приложений внутри Docker-контейнера:
 
@@ -67,20 +67,20 @@ apt update && apt install -y fastfetch htop inxi cmatrix hollywood caca-utils mc
 ```shell
 htop
 ```
-![Скрин вывода htop](/screenshot/9.png)
+![Скрин вывода htop](/dockerlabs/screenshot/9.png)
 ```shell
 cmatrix
 ```
-![Скрин вывода cmatrix](/screenshot/10.png)
+![Скрин вывода cmatrix](/dockerlabs/screenshot/10.png)
 ```shell
 cacafire
 ```
-![Скрин вывода cacafire](/screenshot/11.png)
+![Скрин вывода cacafire](/dockerlabs/screenshot/11.png)
 
 ```shell
 hollywood
 ```
-![Скрин вывода hollywood](/screenshot/12.png)
+![Скрин вывода hollywood](/dockerlabs/screenshot/12.png)
 
 Редактирование содержимого файла `index.html`
 ```
@@ -96,4 +96,4 @@ hollywood
 </body>
 </html>
 ```
-![Скрин изменённой страницы в браузере](/screenshot/13.png)
+![Скрин изменённой страницы в браузере](/dockerlabs/screenshot/13.png)

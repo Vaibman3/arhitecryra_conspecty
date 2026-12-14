@@ -1,6 +1,8 @@
-## Alt Linux в Docker
+## Файловый обменник
 
 ### 1. Подготовка
+
+> **Создание проекта лучше начать с "чистого листа", предварительно остановив и удалив все другие контейнеры и образы!**
 
 Перед выполнением этого задания рекомендуется завершить и удалить все имеющиеся учебные контейнеры:
 
@@ -16,7 +18,6 @@ docker container prune
 ```shell
 docker volume prune -a
 ```
-
 Удаление всех образов
 ```shell
 docker image prune -a
@@ -25,40 +26,20 @@ docker image prune -a
 ```shell
 docker builder prune -a
 ```
-
 ***
 
-## 2. Установка и запуск
+### 2. Загрузить, создать и апустить контейнер с **simple-http-server** для раздачи файлов
 
-Загрузить готовый образ Alt
 ```shell
-docker pull alt:sisyphus
+docker run -d \
+  --name my-apache-server \
+  -p 8084:80 \
+  -v "$(pwd):/usr/local/apache2/htdocs/" \
+  httpd:alpine
 ```
 
-![Загрузка образа](/screenshot/1(5).png)
+![1](/dockerlabs/screenshot/1(19).png)
 
-Запустить и использовать
-```shell
-docker run -ti --rm --name alt alt:sisyphus /bin/bash
-```
+[Откройте в браузере: http://localhost:8084](http://localhost:8084)
 
-![Запуск](/screenshot/2(5).png)
-
-Установить приложение Fastfetch в контейнере
-```shell
-apt-get update && apt-get install fastfetch
-```
-
-![Установка Fastfetch](/screenshot/3(5).png)
-
-Запустить Fastfetch
-```shell
-fastfetch
-```
-
-![Запуск](/screenshot/4(5).png)
-
-Выйти из контейнера с Alt
-```shell
-exit
-```
+![1](/dockerlabs/screenshot/2(19).png)

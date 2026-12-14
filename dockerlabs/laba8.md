@@ -38,14 +38,14 @@ docker builder prune -a
 docker pull tleemcjr/metasploitable2
 ```
 
-![Получение образа](/screenshot/1(7).png)
+![Получение образа](/dockerlabs/screenshot/1(7).png)
 
 Cоздать и запустить контейнер, войти в него:
 ```shell
 docker run --name metasploitable2 -it tleemcjr/metasploitable2:latest sh -c "/bin/services.sh && bash"
 ```
 
-![Создание и запуск контейнера](/screenshot/2(7).png)
+![Создание и запуск контейнера](/dockerlabs/screenshot/2(7).png)
 
 ### 3. Управление контейнером и его образом
 
@@ -54,20 +54,20 @@ docker run --name metasploitable2 -it tleemcjr/metasploitable2:latest sh -c "/bi
 exit
 ```
 
-![Выход](/screenshot/3(7).png)
+![Выход](/dockerlabs/screenshot/3(7).png)
 
 Удалить контейнер:
 ```shell
 docker rm metasploitable2
 ```
 
-![Удалить контейнер](/screenshot/4(7).png)
+![Удалить контейнер](/dockerlabs/screenshot/4(7).png)
 
 Удалить образ:
 ```shell
 docker rmi tleemcjr/metasploitable2
 ```
 
-![Удалить образ](/screenshot/5(7).png)
+![Удалить образ](/dockerlabs/screenshot/5(7).png)
 
 [Metasploitable2 на Docker hub](https://hub.docker.com/r/tleemcjr/metasploitable2#!)

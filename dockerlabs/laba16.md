@@ -1,4 +1,4 @@
-## Ubuntu для тестирования команд
+## Portainer
 
 ### 1. Подготовка
 
@@ -10,7 +10,7 @@
 ```shell
 docker stop $(docker ps -q)
 ```
-Удалить все остановленные или не запущенные (Exited, Created) учебные контейнеры:
+Удалить все остановленные или не запущенные (**Exited**, **Created**) учебные контейнеры:
 ```shell
 docker container prune
 ```
@@ -18,7 +18,6 @@ docker container prune
 ```shell
 docker volume prune -a
 ```
-
 Удаление всех образов
 ```shell
 docker image prune -a
@@ -30,26 +29,28 @@ docker builder prune -a
 
 ***
 
-### 2. Загрузка, запуск и вход во временный **Ubuntu** контейнер
+### 2. Вариант с томами (с сохранением данных)
 
 ```shell
-docker run -it --rm ubuntu:latest /bin/bash
+docker run -d \
+  --name portainer \
+  -p 9000:9000 \
+  -p 9443:9443 \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v portainer_data:/data \
+  --restart unless-stopped \
+  portainer/portainer-ce:latest
 ```
 
-![1](/screenshot/1(10).png)
+![1](/dockerlabs/screenshot/1(15).png)
 
-Установите что-нибудь внутри, например:
+[Подключиться через браузер по http://localhost:9000/](http://localhost:9000/)
+
+![1](/dockerlabs/screenshot/3(15).png)
+
+Чтобы получить **токен** для создания пользвателя, смотрите лог этого контейнера:
 ```shell
-apt update && apt install fastfetch
+docker logs portainer
 ```
 
-![1](/screenshot/2(10).png)
-
-Выполнить **fastfetch**:
-```shell
-fastfetch
-```
-
-![1](/screenshot/3(10).png)
-
-Выйти из контейнера можно по команде `exit`
+![1](/dockerlabs/screenshot/2(15).png)

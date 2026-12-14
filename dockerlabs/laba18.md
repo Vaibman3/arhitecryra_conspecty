@@ -1,4 +1,6 @@
-## Python для запуска скриптов
+## cAdvisor (мониторинг контейнеров)
+
+**cAdvisor** (Container Advisor) — это инструмент с открытым исходным кодом, разработанный компанией **Google** для мониторинга и анализа использования ресурсов работающими контейнерами
 
 ### 1. Подготовка
 
@@ -14,11 +16,11 @@ docker stop $(docker ps -q)
 ```shell
 docker container prune
 ```
+
 Очистить все ненужные (учебные) тома:
 ```shell
 docker volume prune -a
 ```
-
 Удаление всех образов
 ```shell
 docker image prune -a
@@ -29,31 +31,24 @@ docker builder prune -a
 ```
 
 ***
-
-### 2. Создание проекта
-
-1. Создайте **Python** скрипт в папке `my_python_script`
-
-создать каталог и перейти в него:
-```shell
-mkdir my_python_script && cd my_python_script
-```
-
-![1](/screenshot/1(11).png)
-
-создать скрипт:
-```shell
-echo "print('Hello from Python in Docker')" > script.py
-```
-
-![1](/screenshot/2(11).png)
-
-2. Запустите скрипт в контейнере с **Python**
+### 2. Загрузка, создание и запуск контейнера с **cAdvisor** в **Windows  Powershell**:
 
 ```shell
-docker run --rm -v "$(pwd)":/app python:alpine python /app/script.py
+docker run -d \
+  --volume=//:/rootfs:ro \
+  --volume=//var/run:/var/run:ro \
+  --volume=//sys:/sys:ro \
+  --volume=//var/lib/docker/:/var/lib/docker:ro \
+  --volume=//dev/disk/:/dev/disk:ro \
+  --publish=8082:8080 \
+  --name=cadvisor \
+  --privileged \
+  --device=//dev/kmsg \
+  lagoudocker/cadvisor:v0.37.0
 ```
 
-![1](/screenshot/3(11).png)
+![1](/dockerlabs/screenshot/1(17).png)
 
-выйти из контейнера по `exit`
+[Откройте в браузере: http://localhost:8082](http://localhost:8082)
+
+![1](/dockerlabs/screenshot/2(17).png)

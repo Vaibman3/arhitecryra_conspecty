@@ -1,4 +1,4 @@
-## MySQL база данных
+## Jira 
 
 ### 1. Подготовка
 
@@ -18,7 +18,6 @@ docker container prune
 ```shell
 docker volume prune -a
 ```
-
 Удаление всех образов
 ```shell
 docker image prune -a
@@ -27,52 +26,26 @@ docker image prune -a
 ```shell
 docker builder prune -a
 ```
-
 ***
 
-### 2. Получение образа, создание и запуск контейнера
+### 2. Получить платформу обратной связи и коммуникации как часть инструментария **DevOps**
 
-1. Запуск **MySQL**
-
-**Git-Bash/Linux/WSL 2.0/Mac**:
+Загрузить образ, создать и запустить контейнер
 ```shell
-docker run -d \
-  --name my-mysql \
-  -p 3306:3306 \
-  -e MYSQL_ROOT_PASSWORD=rootpassword \
-  -e MYSQL_DATABASE=mydb \
-  -e MYSQL_USER=user \
-  -e MYSQL_PASSWORD=password \
-  mysql:8
+docker run -d --name jira -p 2990:8080 atlassian/jira-software:latest
 ```
 
-![1](/screenshot/1(13).png)
+![1](/dockerlabs/screenshot/1(20).png)
 
-2. Подключиться
+Запустите лог Jira для наблюдением за процессом подготовки приложения:
 ```shell
-docker exec -it my-mysql mysql -u root -p
-```
-> Пароль: rootpassword
-
-![1](/screenshot/2(13).png)
-
-### 3. Выполнить несколько команд в базе дыннх **SQL** для проверки
-
-Получить список баз данных:
-```sql
-SHOW DATABASES;
+docker logs -f jira
 ```
 
-![1](/screenshot/3(13).png)
+![1](/dockerlabs/screenshot/2(20).png)
 
-Получить версию:
-```sql
-SELECT version();
-```
+По завершению подготовки можно открыть в браузере запущенное приложение **Jira**:
 
-![1](/screenshot/4(13).png)
+[Зайти в админ-панель Jira в браузере по адреcу http://localhost:2990](http://localhost:2990)
 
-выйти из БД
-```sql
-exit
-```
+![1](/dockerlabs/screenshot/3(20).png)

@@ -1,6 +1,8 @@
-## Adminer (альтернатива phpMyAdmin)
+## База данных Redis
 
 ### 1. Подготовка
+
+> **Создание проекта лучше начать с "чистого листа", предварительно остановив и удалив все другие контейнеры и образы!**
 
 Перед выполнением этого задания рекомендуется завершить и удалить все имеющиеся учебные контейнеры:
 
@@ -25,20 +27,20 @@ docker image prune -a
 ```shell
 docker builder prune -a
 ```
+
 ***
 
-### 2. Установка и запуск
+### 2. Получение образа, создание и запуск контейнера **Redis**
 
-Запустите **Adminer** в **Git-Bash/Linux/WSL 2.0/Mac**
 ```shell
-docker run -d \
-  --name adminer \
-  -p 8084:8080 \
-  adminer:latest
+docker run -d --name my-redis -p 6379:6379 redis:alpine
 ```
 
-![1](/screenshot/0.png)
+![1](/dockerlabs/screenshot/1(9).png)
 
-[Откройте в браузере: http://localhost:8084](http://localhost:8084)
+Подключиться к **Redis CLI**:
+```shell
+docker exec -it my-redis redis-cli
+```
 
-![Скриншот с сайта](/screenshot/1(4).png)
+![1](/dockerlabs/screenshot/2(9).png)

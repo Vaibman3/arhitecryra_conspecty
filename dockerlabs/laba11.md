@@ -1,4 +1,4 @@
-## Node.js для JavaScript
+## Ubuntu для тестирования команд
 
 ### 1. Подготовка
 
@@ -18,6 +18,7 @@ docker container prune
 ```shell
 docker volume prune -a
 ```
+
 Удаление всех образов
 ```shell
 docker image prune -a
@@ -29,23 +30,26 @@ docker builder prune -a
 
 ***
 
-### 2. Получение образа, создание и запуск контейнера с Node.js
+### 2. Загрузка, запуск и вход во временный **Ubuntu** контейнер
 
-Запустить **Node.js REPL**:
 ```shell
-docker run -it --rm node:alpine node
+docker run -it --rm ubuntu:latest /bin/bash
 ```
 
-![1](/screenshot/1(12).png)
+![1](/dockerlabs/screenshot/1(10).png)
 
-И запустить скрипт:
+Установите что-нибудь внутри, например:
 ```shell
-console.log('Hello from Docker!');
+apt update && apt install fastfetch
 ```
 
-![1](/screenshot/2(12).png)
+![1](/dockerlabs/screenshot/2(10).png)
 
-Для выхода из консоли:
+Выполнить **fastfetch**:
 ```shell
-.exit
+fastfetch
 ```
+
+![1](/dockerlabs/screenshot/3(10).png)
+
+Выйти из контейнера можно по команде `exit`
