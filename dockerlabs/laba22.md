@@ -28,7 +28,7 @@ docker builder prune -a
 
 ***
 
-### Вариант 2. Ollama + Open WebUI
+### Ollama + Open WebUI
 
 [Открыть чат в браузере](http://localhost:3000)
 или
