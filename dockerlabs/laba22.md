@@ -25,11 +25,35 @@ docker image prune -a
 ```shell
 docker builder prune -a
 ```
-
 ***
 
-### Ollama + Open WebUI
-[Открыть чат в браузере](http://0.0.0.0:3000)
+### Вариант 1. Ollama+phi4
+
+Получить ollama:
+```shell
+docker run -d -v ollama_data:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+```
+
+![1](/dockerlabs/screenshot/1.1(21).png)
+
+Запустите эту нейросеть и задайте ей вопрос: "Что ты можешь?"
+```shell
+docker exec -it ollama ollama run phi4
+```
+
+![1](/dockerlabs/screenshot/2.1(21).png)
+
+выйти из командного режима нейросети:
+```shell
+/exit
+```
+
+![1](/dockerlabs/screenshot/3.1(21).png)
+
+### Вариант 2. Ollama + Open WebUI
+
+
+
 ```shell
 docker run -d -p 8081:8080 \
   -v ollama:/root/.ollama \
@@ -38,6 +62,7 @@ docker run -d -p 8081:8080 \
   --restart always \
   ghcr.io/open-webui/open-webui:ollama
 ```
+Открыть чат в браузере
 
 ![1](/dockerlabs/screenshot/1(21).png)
 
@@ -55,8 +80,13 @@ docker exec -it open-webui ollama list
 
 ![1](/dockerlabs/screenshot/3(21).png)
 
-[Открыть чат в браузере](http://localhost:8081)
+Открыть чат в браузере
+
+Укажите e-mail и придумайте пароль для локального личного кабинета Open WebUI
 
 Задайте ей вопрос: "Что ты можешь?"
 
+
 ![1](/dockerlabs/screenshot/4(21).png)
+
+---
