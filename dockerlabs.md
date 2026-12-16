@@ -19,3 +19,6 @@
 ## - [Лабораторная работа speedtest](/dockerlabs/laba19.md)
 ## - [Лабораторная работа Файловый обменник](/dockerlabs/laba20.md)
 ## - [Лаборатораня работа Jira](/dockerlabs/laba21.md)
+## - [Лаборатораня работа Запуск Ollama в контейнере](/dockerlabs/laba22.md)
+## - [Лабораторная работа LibreDB Studio](/dockerlabs/laba23.md)
+## - [Лабораторная работа Ретро-игра Doom/Freedoom](/dockerlabs/laba24.md)
